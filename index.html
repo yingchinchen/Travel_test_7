@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026「左中好爸爸」日本九州AI歡樂遊 旅遊App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Zen Maru Gothic', 'ui-sans-serif', 'system-ui'],
+            serif: ['Noto Serif TC', 'serif']
+          },
+          colors: {
+            paper: '#FBF7EF',
+            ink: '#4B4A44',
+            sage: '#A7B8A1',
+            moss: '#71806A',
+            clay: '#C99B83',
+            rose: '#D7A6A1',
+            skywash: '#B8CDD1',
+            sand: '#E8D8BE',
+            yam: '#D9AE7B',
+            danger: '#B76E68'
+          },
+          boxShadow: {
+            soft: '0 12px 28px rgba(75,74,68,.12)',
+            sketch: '4px 6px 0 rgba(113,128,106,.16)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{
+      --paper:#FBF7EF;
+      --ink:#4B4A44;
+      --line:rgba(75,74,68,.16);
+      --sage:#A7B8A1;
+      --moss:#71806A;
+      --clay:#C99B83;
+      --rose:#D7A6A1;
+      --sky:#B8CDD1;
+      --sand:#E8D8BE;
+    }
+    *{ -webkit-tap-highlight-color: transparent; }
+    body{
+      color:var(--ink);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at top left, rgba(184,205,209,.35), transparent 34%),
+        radial-gradient(circle at top right, rgba(215,166,161,.28), transparent 30%),
+        linear-gradient(180deg,#fbf7ef 0%,#f3eadc 100%);
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.36;
+      mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    }
+    .sketch-card{
+      position:relative;
+      border:1.5px solid rgba(75,74,68,.16);
+      background:rgba(255,252,246,.78);
+      backdrop-filter: blur(8px);
+      border-radius:28px;
+      box-shadow:0 12px 28px rgba(75,74,68,.10), 3px 4px 0 rgba(113,128,106,.12);
+    }
+    .sketch-card:after{
+      content:"";
+      position:absolute;
+      inset:7px;
+      border:1px dashed rgba(75,74,68,.10);
+      border-radius:22px;
+      pointer-events:none;
+    }
+    .paper-chip{
+      border:1px solid rgba(75,74,68,.14);
+      background:rgba(255,255,255,.48);
+      border-radius:999px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+      border-radius:999px;
+      padding:.68rem .9rem;
+      font-weight:800;
+      transition:.18s ease;
+      border:1px solid rgba(75,74,68,.12);
+      box-shadow:2px 3px 0 rgba(75,74,68,.08);
+      min-height:42px;
+    }
+    .btn:active{ transform:translateY(1px); box-shadow:1px 2px 0 rgba(75,74,68,.08); }
+    .btn-primary{ background:#71806A;color:#fff; }
+    .btn-secondary{ background:#E8D8BE;color:#5E5445; }
+    .btn-rose{ background:#D7A6A1;color:#fff; }
+    .btn-sky{ background:#B8CDD1;color:#31494D; }
+    .tab-panel{ padding-bottom:100px; }
+    .nav-btn.active{
+      background:#71806A;color:#fff; transform:translateY(-3px);
+      box-shadow:0 8px 18px rgba(113,128,106,.25);
+    }
+    .nav-btn.active span{ color:#fff; }
+    .soft-input{
+      width:100%;border:1px solid rgba(75,74,68,.14); background:rgba(255,255,255,.72);
+      border-radius:18px; padding:.78rem .9rem; outline:none;
+    }
+    .soft-input:focus{ border-color:rgba(113,128,106,.6); box-shadow:0 0 0 4px rgba(167,184,161,.22); }
+    .timeline-dot{ box-shadow:0 0 0 7px rgba(167,184,161,.18); }
+    .scrollbar-none::-webkit-scrollbar{ display:none; }
+    .scrollbar-none{ -ms-overflow-style:none; scrollbar-width:none; }
+    .magazine p{ line-height:1.9; }
+    .magazine h3{ font-family:'Noto Serif TC',serif; }
+    details summary::-webkit-details-marker{display:none;}
+    .map-iframe{ width:100%; min-height:280px; border:0; border-radius:24px; filter:saturate(.82) contrast(.94); }
+    .line-clamp-2{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+    /* 手機版標頭修正：維持單行、縮小字體，避免在 iPhone 瀏覽時換行撐高 */
+    .trip-header{ padding-left:.5rem; padding-right:.5rem; padding-top:.5rem; padding-bottom:.5rem; }
+    .trip-hero{ padding:.72rem .85rem; border-radius:24px; }
+    .trip-hero:after{ inset:5px; border-radius:19px; }
+    .trip-hero-icon{ width:2.5rem; height:2.5rem; border-radius:1rem; flex:0 0 auto; }
+    .trip-hero-kicker{ font-size:10px; line-height:1.05; letter-spacing:.16em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .trip-hero-title{ font-size:clamp(13px,3.45vw,20px); line-height:1.18; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .trip-hero-chips{ display:flex; flex-wrap:nowrap; gap:.38rem; overflow:hidden; }
+    .trip-hero-chips .paper-chip{ font-size:10px; line-height:1; padding:.38rem .55rem; white-space:nowrap; flex:0 0 auto; }
+    .day-strip{ top:112px; }
+    @media (min-width: 430px){
+      .trip-hero-title{ font-size:16px; }
+      .trip-hero-icon{ width:2.75rem; height:2.75rem; }
+      .trip-hero-chips .paper-chip{ font-size:11px; padding:.42rem .7rem; }
+      .day-strip{ top:120px; }
+    }
+    @media (min-width: 768px){
+      .trip-header{ padding-left:1rem; padding-right:1rem; padding-top:.75rem; padding-bottom:.75rem; }
+      .trip-hero{ padding:1rem; }
+      .trip-hero-title{ font-size:1.25rem; }
+      .trip-hero-kicker{ font-size:.75rem; }
+      .day-strip{ top:146px; }
+    }
+
+    @media (min-width: 768px){
+      .app-shell{ max-width:760px; margin:0 auto; }
+      .tab-panel{ padding-bottom:120px; }
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <div class="app-shell relative z-10">
+    <header class="trip-header sticky top-0 z-40 bg-paper/80 backdrop-blur-xl border-b border-black/5">
+      <div class="trip-hero sketch-card overflow-hidden">
+        <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-skywash/35"></div>
+        <div class="absolute -left-6 -bottom-10 h-24 w-24 rounded-full bg-rose/25"></div>
+        <div class="relative flex items-center gap-3 min-w-0">
+          <div class="trip-hero-icon bg-moss text-white flex items-center justify-center shadow-sketch">
+            <i class="fa-solid fa-map-location-dot text-xl"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="trip-hero-kicker text-moss font-black">KYUSHU FAMILY TRIP · 2026</p>
+            <h1 class="trip-hero-title font-serif font-black mt-1">「左中好爸爸」日本九州AI歡樂遊</h1>
+            <div class="trip-hero-chips mt-2">
+              <span class="paper-chip px-3 py-1"><i class="fa-solid fa-plane-departure mr-1 text-clay"></i>7/19–7/24</span>
+              <span class="paper-chip px-3 py-1"><i class="fa-solid fa-hotel mr-1 text-clay"></i>博多冷泉</span>
+              <span class="paper-chip px-3 py-1"><i class="fa-solid fa-yen-sign mr-1 text-clay"></i>記帳可離線</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="px-4 pt-4">
+      <section id="tab-plan" class="tab-panel space-y-4"></section>
+      <section id="tab-guide" class="tab-panel space-y-4 hidden"></section>
+      <section id="tab-wallet" class="tab-panel space-y-4 hidden"></section>
+      <section id="tab-lists" class="tab-panel space-y-4 hidden"></section>
+      <section id="tab-album" class="tab-panel space-y-4 hidden"></section>
+      <section id="tab-info" class="tab-panel space-y-4 hidden"></section>
+      <section id="tab-message" class="tab-panel space-y-4 hidden"></section>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 z-50 px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] pt-2 bg-paper/85 backdrop-blur-xl border-t border-black/5">
+      <div class="app-shell mx-auto grid grid-cols-7 gap-1">
+        <button class="nav-btn active rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="plan"><i class="fa-solid fa-route text-base"></i><span>PLAN</span></button>
+        <button class="nav-btn rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="guide"><i class="fa-solid fa-book-open text-base"></i><span>GUIDE</span></button>
+        <button class="nav-btn rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="wallet"><i class="fa-solid fa-wallet text-base"></i><span>WALLET</span></button>
+        <button class="nav-btn rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="lists"><i class="fa-solid fa-list-check text-base"></i><span>LISTS</span></button>
+        <button class="nav-btn rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="album"><i class="fa-solid fa-images text-base"></i><span>相簿</span></button>
+        <button class="nav-btn rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="info"><i class="fa-solid fa-circle-info text-base"></i><span>INFO</span></button>
+        <button class="nav-btn rounded-2xl py-2 px-1 text-[10px] font-black flex flex-col items-center gap-1" data-tab="message"><i class="fa-solid fa-comments text-base"></i><span>留言</span></button>
+      </div>
+    </nav>
+  </div>
+
+<script>
+/* 2026「左中好爸爸」日本九州AI歡樂遊 · Single File HTML App
+   儲存方式：記帳、清單、備忘錄使用 LocalStorage；留言版與相簿改用 Firebase Realtime Database 跨手機同步。 */
+
+const STORAGE = {
+  rate: 'kyushu2026_rate',
+  expenses: 'kyushu2026_expenses',
+  checklist: 'kyushu2026_checklist',
+  notes: 'kyushu2026_notes',
+  messages: 'kyushu2026_messages',
+  photos: 'kyushu2026_photos_cache',
+  firebaseDbUrl: 'kyushu2026_firebase_db_url_ready_japan_1_7e0e3'
+};
+
+/* Firebase 留言同步設定
+   已依使用者提供的 Realtime Database 位置綁定：
+   https://console.firebase.google.com/u/4/project/japan-1-7e0e3/database/japan-1-7e0e3-default-rtdb/data
+   本 App 使用 Realtime Database REST API，不需要額外貼 apiKey。 */
+const FIREBASE_PROJECT_ID = 'japan-1-7e0e3';
+const FIREBASE_DATABASE_ID = 'japan-1-7e0e3-default-rtdb';
+const FIREBASE_DEFAULT_DB_URL = 'https://japan-1-7e0e3-default-rtdb.firebaseio.com';
+const FIREBASE_CONSOLE_DATA_URL = 'https://console.firebase.google.com/u/4/project/japan-1-7e0e3/database/japan-1-7e0e3-default-rtdb/data';
+const FIREBASE_MSG_PATH = 'kyushu2026/messages';
+const FIREBASE_PHOTO_PATH = 'kyushu2026/photos';
+const MESSAGE_TRIP_CODE = 'kyushu2026';
+const FIREBASE_RULES_RECOMMENDED = `{
+  "rules": {
+    "kyushu2026": {
+      "messages": {
+        ".read": true,
+        "$msgid": {
+          ".write": "newData.hasChildren(['id','name','text','createdTs','tripCode']) && newData.child('tripCode').val() === 'kyushu2026'",
+          ".validate": "newData.child('name').isString() && newData.child('text').isString() && newData.child('text').val().length <= 500"
+        }
+      },
+      "photos": {
+        ".read": true,
+        "$photoid": {
+          ".write": "newData.hasChildren(['id','name','caption','photoData','createdTs','tripCode']) && newData.child('tripCode').val() === 'kyushu2026'",
+          ".validate": "newData.child('name').isString() && newData.child('caption').isString() && newData.child('photoData').isString() && newData.child('photoData').val().length <= 950000"
+        }
+      }
+    }
+  }
+}`;
+const MESSAGE_SYNC_INTERVAL_MS = 5000;
+const PHOTO_SYNC_INTERVAL_MS = 8000;
+let remoteMessagesCache = [];
+let messageSyncTimer = null;
+let messageEventSource = null;
+let messageFetchDebounce = null;
+let messageSyncStarted = false;
+let remotePhotosCache = [];
+let localPhotosCache = [];
+let photoSyncTimer = null;
+let photoEventSource = null;
+let photoFetchDebounce = null;
+let photoSyncStarted = false;
+
+function normalizeFirebaseDbUrlInput(url){
+  const raw = String(url || '').trim();
+  if(!raw) return '';
+  // 使用者若不小心貼到 Firebase Console 頁面網址，也自動轉成目前已綁定的 REST Database URL。
+  if(raw.includes('console.firebase.google.com') && raw.includes(`/database/${FIREBASE_DATABASE_ID}/`)){
+    return FIREBASE_DEFAULT_DB_URL;
+  }
+  return raw.replace(/\/+$/, '');
+}
+function getFirebaseDbUrl(){
+  const saved = normalizeFirebaseDbUrlInput(localStorage.getItem(STORAGE.firebaseDbUrl) || '');
+  return (saved || FIREBASE_DEFAULT_DB_URL).replace(/\/+$/, '');
+}
+function setFirebaseDbUrl(url){
+  const clean = normalizeFirebaseDbUrlInput(url);
+  if(clean) localStorage.setItem(STORAGE.firebaseDbUrl, clean);
+}
+function firebasePathUrl(path=FIREBASE_MSG_PATH){
+  return `${getFirebaseDbUrl()}/${path}.json`;
+}
+function isValidFirebaseUrl(url){
+  return /^https:\/\/.+firebaseio\.com$/.test(url) || /^https:\/\/.+firebasedatabase\.app$/.test(url);
+}
+function setMsgStatus(text, type='info'){
+  const el = document.getElementById('firebaseStatus');
+  if(!el) return;
+  const color = type === 'ok' ? 'text-moss' : type === 'error' ? 'text-danger' : 'text-ink/65';
+  const icon = type === 'ok' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-cloud-arrow-up';
+  el.className = `text-xs font-black ${color}`;
+  el.innerHTML = `<i class="fa-solid ${icon} mr-1"></i>${escapeHTML(text)}`;
+}
+function setAlbumStatus(text, type='info'){
+  const el = document.getElementById('albumFirebaseStatus');
+  if(!el) return;
+  const color = type === 'ok' ? 'text-moss' : type === 'error' ? 'text-danger' : 'text-ink/65';
+  const icon = type === 'ok' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-images';
+  el.className = `text-xs font-black ${color}`;
+  el.innerHTML = `<i class="fa-solid ${icon} mr-1"></i>${escapeHTML(text)}`;
+}
+function normalizeMessagesFromFirebase(data){
+  if(!data) return [];
+  if(Array.isArray(data)) return data.filter(Boolean).map((m,idx)=>({...m,_key:m._key || String(idx),source:'firebase'}));
+  return Object.entries(data).map(([key,val])=>{
+    if(!val || typeof val !== 'object') return null;
+    return {...val,_key:key,source:'firebase'};
+  }).filter(Boolean);
+}
+function mergeMessages(localList=[], remoteList=[]){
+  const map = new Map();
+  [...localList, ...remoteList].forEach((m)=>{
+    if(!m || !m.text) return;
+    const id = String(m.id || m._key || `${m.createdTs || Date.now()}_${Math.random()}`);
+    const previous = map.get(id) || {};
+    map.set(id, {...previous, ...m, id});
+  });
+  return Array.from(map.values()).sort((a,b)=>{
+    const at = Number(a.createdTs || String(a.id).split('_')[0] || 0);
+    const bt = Number(b.createdTs || String(b.id).split('_')[0] || 0);
+    return bt - at;
+  });
+}
+
+function normalizePhotosFromFirebase(data){
+  if(!data) return [];
+  if(Array.isArray(data)) return data.filter(Boolean).map((p,idx)=>({...p,_key:p._key || String(idx),source:'firebase'}));
+  return Object.entries(data).map(([key,val])=>{
+    if(!val || typeof val !== 'object') return null;
+    return {...val,_key:key,source:'firebase'};
+  }).filter(Boolean);
+}
+function mergePhotos(localList=[], remoteList=[]){
+  const map = new Map();
+  [...localList, ...remoteList].forEach((p)=>{
+    if(!p || !p.photoData) return;
+    const id = String(p.id || p._key || `${p.createdTs || Date.now()}_${Math.random()}`);
+    const previous = map.get(id) || {};
+    map.set(id, {...previous, ...p, id});
+  });
+  return Array.from(map.values()).sort((a,b)=>Number(b.createdTs||0)-Number(a.createdTs||0));
+}
+
+
+const flightInfo = {
+  outbound: { date:'7/19（日）', route:'KHH 高雄 → FUK 福岡', airline:'台灣虎航', no:'IT270', depart:'14:10', arrive:'17:50' },
+  inbound: { date:'7/24（五）', route:'FUK 福岡 → KHH 高雄', airline:'台灣虎航', no:'IT271', depart:'18:55', arrive:'20:35' }
+};
+
+const hotel = {
+  name: '博多冷泉 大和ROYNET PREMIER酒店',
+  address: '812-0039 福岡縣福岡市博多區冷泉町2-7',
+  addressEn: '2-7 Reisenmachi, Hakata-ku, Fukuoka 812-0039',
+  phone: '+81-92-4094755',
+  map: 'https://www.google.com/maps/search/?api=1&query=2-7%20Reisenmachi%20Hakata-ku%20Fukuoka%20812-0039'
+};
+
+const foodGion = [
+  '燒鳥與土鍋 Toriroman','博多牛腸鍋 Ichitaka 博多驛前通店','涮涮鍋 壽喜燒 但馬屋 KITTE博多店','鰻魚處 柳川屋 博多店','博多爐端 魚松 博多驛前店','旬之鮮魚與魂之燉煮 照 博多口店','元祖 牛雜鍋 牛雜燒樂天地 櫛田神社站前店','燒肉熟成肉之Ooyama','牛雜鍋 什錦麵樂天地 運河前 東中洲店','Umauma 祇園店','Torinchi 博多祇園店','內臟酒場樂天地 Cafe Bar 櫛田神社 Canal 前店','博多爐端 爐 祇園本店','二階之魚','博多 活魷魚･河豚 雅ya','wolfgang’s steak house 福岡店','Precious ONO HAKATA','和匠 博多松月','肉爐端Jinari','雞皮處 鶏高','牛角 福岡運河城前店'
+];
+
+const foodKokura = [
+  '田舍庵 鰻魚飯','小倉鐵鍋總本店 鐵鍋煎餃','資先生烏龍麵 Sukesan Udon','旦過市場 大學堂','辻利茶舗本店','Shiroya Bakery シロヤ','Sandwich Factory OCM','鳴門鯛燒本舗','燒肉之龍園'
+];
+
+const itinerary = [
+  {
+    day: 'Day 1', date: '7/19（日）', title: '高雄出發・初抵福岡・博多夜散步', tone:'bg-sage/20',
+    headline: '機場、飯店、博多站與運河城，先把旅行節奏調成「開心模式」。',
+    steps: [
+      { time:'11:20', title:'高雄機場集合', place:'高雄國際機場 KHH', important:true, note:'請確認護照、網卡、行李秤與登機資料。', map:'高雄國際機場' },
+      { time:'14:10', title:'台灣虎航 IT270 起飛', place:'KHH → FUK', important:true, note:'每日行程原稿另寫 14:25 / 17:55，出發前請以航空公司通知與電子機票為準。' },
+      { time:'17:50', title:'抵達福岡機場', place:'福岡機場', note:'入境後可先處理網卡、交通票券與行李。', map:'福岡機場' },
+      { time:'19:00', title:'飯店 Check-in', place:hotel.name, important:true, note:hotel.address, map:hotel.address },
+      { time:'晚上', title:'博多車站、博多運河城晚餐', place:'博多站一番街 / Canal City Hakata', note:'運河城水舞秀可留意每日演出時段；鋼彈主題場次記得提早卡位。', map:'博多運河城', article:'https://canalcity.co.jp/' }
+    ],
+    foods: foodGion,
+    tips: ['晚餐可先以博多站一番街為主，長輩腳程若累，運河城可改成散步拍照。','祇園、櫛田神社站周邊餐廳多，尖峰時段建議先查營業時間。']
+  },
+  {
+    day: 'Day 2', date: '7/20（一）', title: '小倉城・旦過市場・門司港懷舊', tone:'bg-skywash/20',
+    headline: '一日收集城郭、市場、復古港灣與鐵道魂。',
+    steps: [
+      { time:'早上', title:'飯店早餐後前往小倉', place:'博多站 → 小倉站', note:'推薦 JR 九州特急「音速號」或鹿兒島本線快速列車；九州鐵路周遊券可搭乘適用路線。', map:'JR 博多站' },
+      { time:'上午', title:'小倉城', place:'小倉城', note:'城郭與庭園適合慢慢拍照，附近可接魚町銀天街。', map:'小倉城', article:'https://www.kokura-castle.jp/' },
+      { time:'中午', title:'旦過市場午餐', place:'旦過市場 / 小倉鐵鍋總本店', important:true, note:'小倉鐵鍋總本店地址：福岡縣北九州市小倉北區魚町 2-6-15。', map:'福岡縣北九州市小倉北區魚町 2-6-15', article:'https://www.google.com/search?q=%E5%B0%8F%E5%80%89%E9%90%B5%E9%8D%8B%E7%B8%BD%E6%9C%AC%E5%BA%97%20%E9%A3%9F%E8%A8%98' },
+      { time:'下午', title:'JR 前往門司港', place:'小倉站 → 門司港站', note:'搭 JR 鹿兒島本線門司港行，車程約15分鐘，票價約280日圓。', map:'JR 門司港站' },
+      { time:'下午', title:'門司港懷舊區', place:'藍翼門司、舊門司稅關周邊', note:'港邊散步、復古建築與夜景都很有味道。', map:'門司港懷舊區' },
+      { time:'16:30前', title:'九州鐵道紀念館入館', place:'福岡縣北九州市門司區清瀧2-3-29', important:true, note:'開放 09:00–17:00，16:30前入館；每月第2個週三公休（8月除外）。', map:'九州鐵道紀念館', article:'https://www.k-rhm.jp/' },
+      { time:'晚上', title:'回博多晚餐', place:'博多站一番街', note:'若門司港停留較久，可在門司港用餐後再回博多。', map:'博多站一番街' }
+    ],
+    foods: foodKokura,
+    tips: ['小倉城、旦過市場、魚町銀天街距離近，很適合用步行串起來。','想吃大學丼可先買白飯，再到市場攤位自由搭配。']
+  },
+  {
+    day:'Day 3', date:'7/21（二）', title:'Klook 太宰府・別府・由布院一日遊', tone:'bg-rose/20',
+    headline:'把交通交給一日遊，腦袋留給梅枝餅、神社、山景與金鱗湖。',
+    steps:[
+      { time:'08:30', title:'集合：羅森福岡東方飯店', place:'博多站筑紫口前', important:true, note:'務必提早抵達；集合點附近人潮多，建議拍照確認。', map:'羅森 福岡東方飯店 博多站筑紫口前' },
+      { time:'09:10', title:'太宰府天滿宮', place:'太宰府天滿宮', note:'停留約1小時30分鐘；可品嚐梅枝餅、參道散步。', map:'太宰府天滿宮', article:'https://www.dazaifutenmangu.or.jp/' },
+      { time:'12:40', title:'別府索道', place:'別府 Ropeway', note:'停留約1小時；若天候不佳，景觀可能受影響。', map:'別府ロープウェイ' },
+      { time:'14:10', title:'由布院散策', place:'由布院、金鱗湖', note:'停留約2小時20分鐘；可安排金鱗湖、足湯カフェ湯布院、Yufuin Showa Museum、由布院山水館。', map:'金鱗湖', article:'https://www.klook.com/zh-TW/activity/156094-kyushu-oita-in-depth-day-trip-praying-at-dazaifu-tenmangu-shrine-ex/?spm=SearchResult.SearchResult_LIST&clickId=e37874020c' },
+      { time:'18:20', title:'回程', place:'回福岡', important:true, note:'回程抵達時間視交通狀況而定。' }
+    ],
+    foods:['太宰府梅枝餅','由布院牛乳布丁','金賞可樂餅','B-speak 蛋糕捲'],
+    tips:['包車/巴士行程集合時間是今天最重要的時間，請先把鬧鐘設好。','由布院商店打烊時間偏早，想買伴手禮不要壓到最後。']
+  },
+  {
+    day:'Day 4', date:'7/22（三）', title:'櫛田神社・川端通・酒造試飲・和牛燒肉', tone:'bg-sand/30',
+    headline:'博多老街、祭典信仰與美食，這天很適合走慢一點。',
+    steps:[
+      { time:'上午', title:'櫛田神社', place:'櫛田神社', note:'博多祇園山笠的重要信仰中心，可看山笠展示。', map:'櫛田神社', article:'https://www.crossroadfukuoka.jp/tw/spot/12510' },
+      { time:'上午', title:'川端通商店街', place:'川端通商店街', note:'老商店街可找伴手禮、甜點與在地小吃。', map:'川端通商店街' },
+      { time:'中午', title:'博多運河城午餐', place:'Canal City Hakata', note:'餐廳選擇多，適合彈性安排。', map:'博多運河城' },
+      { time:'下午', title:'石藏酒造試飲 / 住吉神社 / 柳橋連合市場', place:'石藏酒造', important:true, note:'已預約石蔵酒造試飲組合；若行程提前或延後，可用住吉神社或柳橋市場調整。', map:'石蔵酒造', article:'https://www.ishikura-shuzou.co.jp/zh-tw/' },
+      { time:'晚上', title:'博多焼肉 NURUBON 晚餐', place:'JR九州ホテルブラッサム福岡 B1', important:true, note:'地址：〒812-0013 福岡県福岡市博多区博多駅東2丁目2−4；從JR博多站筑紫口步行約2分鐘。', map:'Hakata Yakiniku NURUBON' }
+    ],
+    foods:['博多焼肉 NURUBON','柳橋連合市場海鮮','川端ぜんざい','博多拉麵'],
+    tips:['試飲行程請注意飲酒與移動安全，回程以大眾運輸或步行為主。','NURUBON 位置靠博多站，行程結尾非常友善。']
+  },
+  {
+    day:'Day 5', date:'7/23（四）', title:'LaLaport 福岡・鋼彈・購物日', tone:'bg-yam/20',
+    headline:'今天任務很單純：逛街、吃飯、看鋼彈，長輩與小孩都好掌控。',
+    steps:[
+      { time:'早上', title:'飯店早餐後出發', place:'博多站', note:'從 JR 博多站搭鹿兒島本線約4分鐘到竹下站，再步行約9分鐘。', map:'JR 竹下站' },
+      { time:'中午', title:'LaLaport 福岡午餐與購物', place:'LaLaport 福岡', important:true, note:'投幣式置物櫃共4處；支援IC卡位置：1F KidZania棟巴士總站附近、General Information旁廁所附近、2F中央西側廁所附近、4F Mall棟體育公園旁。', map:'LaLaport 福岡', article:'https://www.gltjp.com/zh-hant/article/item/21091/' },
+      { time:'下午', title:'鋼彈與自由活動', place:'LaLaport 福岡', note:'若購物分組，請約定集合樓層與時間，避免「我在鋼彈左腳，你在右腳」這種九州級迷航。', map:'LaLaport 福岡' },
+      { time:'晚上', title:'回飯店休息', place:hotel.name, note:'最後一晚可整理行李、確認明天退房與機場時間。', map:hotel.address }
+    ],
+    foods:['LaLaport 美食街','博多站晚餐','便利商店宵夜'],
+    tips:['大包小包先放置物櫃，不然逛到最後會像在練核心。','最後一晚建議先把伴手禮和違禁品檢查一輪。']
+  },
+  {
+    day:'Day 6', date:'7/24（五）', title:'福岡城散步・機場・回高雄', tone:'bg-clay/15',
+    headline:'用城跡與公園收尾，帶著照片與伴手禮回家。',
+    steps:[
+      { time:'早上', title:'飯店早餐、Check-out', place:hotel.name, important:true, note:'確認護照、購物品、充電器、證件與行李重量。', map:hotel.address },
+      { time:'上午', title:'福岡城、舞鶴公園城跡散步', place:'福岡城 / 舞鶴公園', note:'搭地下鐵機場線約10分鐘，於大濠公園站下車5號出口。', map:'福岡城 舞鶴公園', article:'https://kyushu.letsgojp.com/archives/9885/' },
+      { time:'中午', title:'午餐與最後採買', place:'大濠公園 / 博多 / 機場', note:'看行李寄放與腳程決定是否回博多。', map:'大濠公園站' },
+      { time:'15:30', title:'抵達福岡機場', place:'福岡機場', important:true, note:'國際線建議保留報到、退稅、安檢與購物時間。', map:'福岡機場 國際線' },
+      { time:'18:55', title:'台灣虎航 IT271 起飛', place:'FUK → KHH', important:true, note:'回程航班。' },
+      { time:'20:35', title:'抵達高雄機場', place:'高雄國際機場', note:'旅行完成，請把照片備份；九州記憶無價，手機容量有價。', map:'高雄國際機場' }
+    ],
+    foods:['大濠公園周邊咖啡','博多站便當','福岡機場伴手禮'],
+    tips:['回程當天不要把行程排太滿，機場時間比多逛半小時更重要。','肉類、含肉泡麵、生鮮等伴手禮請避免帶回台灣。']
+  }
+];
+
+const guideData = [
+  {
+    title:'博多與祇園：福岡的老靈魂與新日常', icon:'fa-torii-gate', tag:'城市散步',
+    body:[
+      '博多自古就是九州面向亞洲的重要門戶，商人文化、祭典文化與港口交流在這裡交疊。祇園、櫛田神社、川端通一帶，保留了「老博多」的步行尺度：小巷、神社、商店街與飲食店彼此靠得很近，很適合第一天或第四天慢慢走。',
+      '冷知識：博多祇園山笠是福岡代表性祭典之一，巨大山笠不只是裝飾，也是地方社群分工與榮譽的象徵。看到展示山笠時，別只拍照，花30秒看細節，常常會發現歷史人物、武者或神話故事。'
+    ],
+    actions:[['櫛田神社地圖','櫛田神社'],['川端通地圖','川端通商店街'],['運河城官網','https://canalcity.co.jp/']]
+  },
+  {
+    title:'小倉城：北九州的城下町記憶', icon:'fa-chess-rook', tag:'歷史景點',
+    body:[
+      '小倉城位於北九州市中心，周邊結合庭園、商店街與河岸景觀。它最適合用「上午城郭、午餐市場、下午港灣」的節奏遊覽，對親子與長輩都相對輕鬆。',
+      '冷知識：小倉是九州交通節點，從城下町到現代車站商圈，城市結構一直圍繞著「交通與商業」發展。逛完小倉城後去旦過市場，剛好可以從武家城郭走到庶民市場，兩種城市表情一次看完。'
+    ],
+    actions:[['小倉城地圖','小倉城'],['旦過市場地圖','旦過市場'],['小倉城官網','https://www.kokura-castle.jp/']]
+  },
+  {
+    title:'門司港懷舊區與九州鐵道紀念館', icon:'fa-train-subway', tag:'復古鐵道',
+    body:[
+      '門司港因港口與鐵道而興盛，復古建築、海峽景觀與鐵道展示，是北九州最有「時代感」的區域之一。從 JR 門司港站步行到九州鐵道紀念館只要數分鐘，交通非常友善。',
+      '冷知識：門司港一帶的懷舊感不是刻意做舊，而是港口貿易時代留下的城市肌理。走在舊門司稅關、藍翼門司吊橋附近，很容易理解為什麼這裡能成為攝影愛好者喜歡的地方。'
+    ],
+    actions:[['門司港地圖','門司港懷舊區'],['鐵道紀念館地圖','九州鐵道紀念館'],['鐵道紀念館官網','https://www.k-rhm.jp/']]
+  },
+  {
+    title:'太宰府天滿宮：考試之神與梅枝餅', icon:'fa-graduation-cap', tag:'神社文化',
+    body:[
+      '太宰府天滿宮祭祀學問之神菅原道真，是九州人氣極高的神社。參道兩側店家密集，最經典的小吃是梅枝餅，外皮微脆、內餡紅豆，熱熱吃最有感。',
+      '冷知識：菅原道真與梅花有深厚連結，因此太宰府常見梅花意象。參拜時可以注意神社紋樣與庭園植栽，這些細節比匆匆拍照更能留下記憶。'
+    ],
+    actions:[['太宰府地圖','太宰府天滿宮'],['太宰府官網','https://www.dazaifutenmangu.or.jp/']]
+  },
+  {
+    title:'由布院與金鱗湖：山、霧、湖與溫泉小鎮', icon:'fa-mountain-sun', tag:'自然風景',
+    body:[
+      '由布院是九州代表性的溫泉小鎮，街道兩旁有甜點、手作、雜貨與咖啡店。金鱗湖最迷人的地方在於水面、山影與晨霧，但下午散步也很舒服。',
+      '冷知識：金鱗湖的名字常被解釋為夕陽照在魚鱗上閃耀如金。停留時間有限時，建議先走主街到金鱗湖，再回頭挑店，不要一開始就被伴手禮黑洞吸進去。'
+    ],
+    actions:[['金鱗湖地圖','金鱗湖'],['由布院山水館地圖','由布院山水館']]
+  },
+  {
+    title:'石藏酒造與博多飲食文化', icon:'fa-wine-glass', tag:'試飲預約',
+    body:[
+      '石藏酒造是這趟已預約的重點之一。酒造參訪的樂趣，不只是喝到酒，而是理解米、水、麴、發酵與地方氣候如何一起變成一杯清酒。',
+      '冷知識：試飲時可先聞香，再小口喝；若同行有人不喝酒，也可以把重點放在建築、器物與伴手禮。喝酒不開車，走路也不要走到像在跳山笠。'
+    ],
+    actions:[['石藏酒造地圖','石蔵酒造'],['石藏酒造官網','https://www.ishikura-shuzou.co.jp/zh-tw/']]
+  },
+  {
+    title:'LaLaport 福岡：鋼彈與購物基地', icon:'fa-robot', tag:'親子購物',
+    body:[
+      'LaLaport 福岡是適合安排購物、用餐與看鋼彈的一日型商場。從博多搭 JR 到竹下站再步行，動線相對簡單，遇到下雨也能把行程穩穩撐住。',
+      '冷知識：這天很適合讓不同年齡層分頭活動，但務必約定固定集合點。商場裡「我在廁所旁」通常等於沒有說，最好約店名、樓層、時間三件套。'
+    ],
+    actions:[['LaLaport地圖','LaLaport 福岡'],['LaLaport介紹','https://www.gltjp.com/zh-hant/article/item/21091/']]
+  },
+  {
+    title:'福岡城與舞鶴公園：旅行收尾的慢步調', icon:'fa-tree-city', tag:'最後一天',
+    body:[
+      '福岡城跡位於舞鶴公園一帶，沒有過度喧鬧的觀光壓迫感，很適合最後一天散步收尾。城跡、公園、大濠公園周邊可依體力調整，不必硬塞景點。',
+      '冷知識：城跡的魅力在於「留下來的空間」。比起完整天守，石垣、地形與視野更能讓人想像過去城郭規模。最後一天的原則只有一個：不要為了多拍一張照，把機場時間賭掉。'
+    ],
+    actions:[['福岡城地圖','福岡城 舞鶴公園'],['攻略連結','https://kyushu.letsgojp.com/archives/9885/']]
+  }
+];
+
+const defaultChecklist = [
+  '護照', '網卡 / eSIM / Wi-Fi分享器', '台灣虎航電子機票與訂位紀錄', '飯店訂房確認', 'Klook一日遊憑證', '日幣現金與信用卡', '行動電源與充電線', '轉接頭', '常備藥', '雨傘或輕便雨衣', '行李秤', '環保袋', '藥妝與伴手禮購物清單', '回台違禁品檢查'
+];
+
+function escapeHTML(str=''){
+  return String(str).replace(/[&<>'"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]));
+}
+function mapUrl(q){ return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`; }
+function searchUrl(q){ return `https://www.google.com/search?q=${encodeURIComponent(q)}`; }
+function openLink(url){ return url.startsWith('http') ? url : mapUrl(url); }
+function yen(n){ return `¥${Number(n||0).toLocaleString('ja-JP',{maximumFractionDigits:0})}`; }
+function twd(n){ return `NT$${Number(n||0).toLocaleString('zh-TW',{maximumFractionDigits:0})}`; }
+function nowString(){ return new Date().toLocaleString('zh-TW',{hour12:false}); }
+function getRate(){ return Number(localStorage.getItem(STORAGE.rate) || 0.22); }
+function setRate(v){ localStorage.setItem(STORAGE.rate, String(v)); }
+function load(key, fallback){
+  try{ return JSON.parse(localStorage.getItem(key)) ?? fallback; }catch(e){ return fallback; }
+}
+function save(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+
+function renderPlan(){
+  const el = document.getElementById('tab-plan');
+  el.innerHTML = `
+    <div class="sketch-card p-5">
+      <div class="flex items-start gap-3">
+        <div class="h-11 w-11 rounded-2xl bg-clay text-white flex items-center justify-center"><i class="fa-solid fa-plane"></i></div>
+        <div class="flex-1">
+          <h2 class="font-serif text-2xl font-black">行程表</h2>
+          <p class="mt-1 text-sm leading-6 text-ink/75">每日卡片、重要集合時間、Google Maps 與食記搜尋都整理在這裡。醒目色標示的時間請優先放進手機鬧鐘。</p>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-1 gap-3">
+        ${flightCard('去程', flightInfo.outbound)}
+        ${flightCard('回程', flightInfo.inbound)}
+      </div>
+      <div class="mt-4 rounded-3xl bg-white/55 border border-black/10 p-4">
+        <p class="font-black"><i class="fa-solid fa-hotel text-moss mr-2"></i>${hotel.name}</p>
+        <p class="mt-1 text-sm text-ink/75">${hotel.address}<br>${hotel.addressEn}<br>電話：<a class="underline decoration-dotted" href="tel:${hotel.phone}">${hotel.phone}</a></p>
+        <a class="btn btn-primary mt-3 text-sm" href="${hotel.map}" target="_blank" rel="noopener"><i class="fa-solid fa-map"></i>開啟飯店地圖</a>
+      </div>
+    </div>
+    <div class="day-strip sticky z-20 -mx-4 px-4 py-2 bg-paper/80 backdrop-blur-xl border-y border-black/5">
+      <div class="flex gap-2 overflow-x-auto scrollbar-none" id="dayPills">
+        ${itinerary.map((d,i)=>`<button class="day-pill btn ${i===0?'btn-primary':'btn-secondary'} text-xs shrink-0" data-day="${i}">${d.day}<span class="font-normal">${d.date}</span></button>`).join('')}
+      </div>
+    </div>
+    <div id="dayCards" class="space-y-4"></div>
+  `;
+  renderDayCards();
+  document.querySelectorAll('.day-pill').forEach(btn=>btn.addEventListener('click',()=>{
+    document.getElementById(`day-${btn.dataset.day}`).scrollIntoView({behavior:'smooth',block:'start'});
+    document.querySelectorAll('.day-pill').forEach(b=>{b.classList.remove('btn-primary');b.classList.add('btn-secondary')});
+    btn.classList.add('btn-primary');btn.classList.remove('btn-secondary');
+  }));
+}
+
+function flightCard(label, f){
+  return `<div class="rounded-3xl bg-white/55 border border-black/10 p-4">
+    <div class="flex items-center justify-between gap-2">
+      <p class="font-black text-moss">${label}｜${f.date}</p>
+      <span class="paper-chip px-3 py-1 text-xs font-black">${f.no}</span>
+    </div>
+    <div class="mt-2 flex items-center justify-between gap-2">
+      <div><p class="text-xl font-black">${f.depart}</p><p class="text-xs text-ink/65">起飛</p></div>
+      <div class="flex-1 border-t border-dashed border-ink/25 relative"><i class="fa-solid fa-plane text-clay absolute left-1/2 -translate-x-1/2 -top-3 bg-white/70 px-2"></i></div>
+      <div class="text-right"><p class="text-xl font-black">${f.arrive}</p><p class="text-xs text-ink/65">抵達</p></div>
+    </div>
+    <p class="mt-2 text-sm text-ink/75">${f.route}｜${f.airline}</p>
+  </div>`;
+}
+
+function renderDayCards(){
+  const wrap = document.getElementById('dayCards');
+  wrap.innerHTML = itinerary.map((day, i)=>`
+    <article id="day-${i}" class="sketch-card p-5 scroll-mt-44">
+      <div class="${day.tone} rounded-[24px] p-4 border border-black/10">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs tracking-widest font-black text-moss">${day.day} · ${day.date}</p>
+            <h3 class="font-serif text-xl font-black leading-snug mt-1">${day.title}</h3>
+            <p class="text-sm leading-6 mt-2 text-ink/75">${day.headline}</p>
+          </div>
+          <div class="h-12 w-12 rounded-full bg-white/70 flex items-center justify-center text-clay"><i class="fa-solid fa-location-dot"></i></div>
+        </div>
+      </div>
+      <div class="mt-5 relative">
+        <div class="absolute left-[21px] top-4 bottom-4 border-l-2 border-dashed border-moss/25"></div>
+        <div class="space-y-4">
+          ${day.steps.map(step => stepCard(step)).join('')}
+        </div>
+      </div>
+      <details class="mt-5 rounded-3xl bg-white/55 border border-black/10 p-4">
+        <summary class="font-black flex items-center justify-between cursor-pointer"><span><i class="fa-solid fa-utensils text-clay mr-2"></i>美食備選清單</span><i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="mt-3 grid grid-cols-1 gap-2">
+          ${day.foods.map(food=>`<div class="flex items-center justify-between gap-2 rounded-2xl bg-paper/70 px-3 py-2 border border-black/5"><span class="text-sm">${escapeHTML(food)}</span><a href="${searchUrl(food+' 食記 福岡 九州')}" target="_blank" rel="noopener" class="btn btn-secondary text-xs px-3 py-1 min-h-0">查看食記</a></div>`).join('')}
+        </div>
+      </details>
+      <div class="mt-4 grid gap-2">
+        ${day.tips.map(t=>`<div class="rounded-2xl bg-sage/15 border border-sage/25 px-4 py-3 text-sm leading-6"><i class="fa-solid fa-lightbulb text-yam mr-2"></i>${escapeHTML(t)}</div>`).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+function stepCard(step){
+  const important = step.important ? 'bg-rose/25 border-rose/35' : 'bg-white/60 border-black/10';
+  const dot = step.important ? 'bg-danger text-white' : 'bg-sage text-white';
+  return `<div class="relative pl-14">
+    <div class="timeline-dot absolute left-0 top-2 h-11 w-11 rounded-full ${dot} flex items-center justify-center font-black text-xs">${escapeHTML(step.time)}</div>
+    <div class="rounded-3xl border ${important} p-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h4 class="font-black leading-snug">${escapeHTML(step.title)}</h4>
+          <p class="text-sm text-ink/65 mt-1"><i class="fa-solid fa-location-dot text-clay mr-1"></i>${escapeHTML(step.place || '')}</p>
+        </div>
+        ${step.important ? '<span class="paper-chip bg-white/75 text-danger text-xs px-2 py-1 font-black shrink-0">重要</span>' : ''}
+      </div>
+      ${step.note ? `<p class="mt-2 text-sm leading-6 text-ink/78">${escapeHTML(step.note)}</p>` : ''}
+      <div class="mt-3 flex flex-wrap gap-2">
+        ${step.map ? `<a class="btn btn-primary text-xs" href="${mapUrl(step.map)}" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i>Google Maps</a>` : ''}
+        ${step.article ? `<a class="btn btn-secondary text-xs" href="${openLink(step.article)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${step.article.includes('google.com/search')?'查看食記':'查看連結'}</a>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGuide(){
+  const el = document.getElementById('tab-guide');
+  el.innerHTML = `
+    <div class="sketch-card p-5 magazine">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-skywash text-[#31494D] flex items-center justify-center"><i class="fa-solid fa-book-open"></i></div>
+        <div>
+          <h2 class="font-serif text-2xl font-black">深度導覽</h2>
+          <p class="text-sm text-ink/70 mt-1">像旅遊手冊一樣，出發前看一次，現場更有感。</p>
+        </div>
+      </div>
+    </div>
+    ${guideData.map(g=>guideCard(g)).join('')}
+    <div class="sketch-card p-5">
+      <p class="text-xs tracking-widest font-black text-moss">OPENSTREETMAP</p>
+      <h3 class="font-serif text-xl font-black mt-1">博多站與集合點周邊地圖</h3>
+      <p class="text-sm leading-6 mt-2 text-ink/75">第三天集合點在博多站筑紫口附近，建議出發前先用這張地圖抓方向，再開 Google Maps 導航確認實際路線。</p>
+      <div class="mt-4 overflow-hidden rounded-[26px] border border-black/10">
+        <iframe class="map-iframe" src="https://www.openstreetmap.org/export/embed.html?bbox=130.4140%2C33.5865%2C130.4265%2C33.5935&amp;layer=mapnik&amp;marker=33.5902%2C130.4207" loading="lazy"></iframe>
+      </div>
+      <a class="btn btn-sky mt-3 text-sm" href="https://www.openstreetmap.org/?mlat=33.5902&mlon=130.4207#map=17/33.5902/130.4207" target="_blank" rel="noopener"><i class="fa-solid fa-map"></i>開啟 OpenStreetMap</a>
+    </div>
+  `;
+}
+function guideCard(g){
+  return `<article class="sketch-card p-5 magazine">
+    <div class="flex items-start gap-3">
+      <div class="h-12 w-12 rounded-2xl bg-sage/30 text-moss flex items-center justify-center"><i class="fa-solid ${g.icon}"></i></div>
+      <div class="flex-1">
+        <span class="paper-chip px-3 py-1 text-xs font-black text-moss">${g.tag}</span>
+        <h3 class="text-xl font-black leading-snug mt-3">${escapeHTML(g.title)}</h3>
+      </div>
+    </div>
+    <div class="mt-4 space-y-3 text-[15px] text-ink/82">
+      ${g.body.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      ${g.actions.map(([label,url])=>`<a class="btn btn-secondary text-xs" href="${openLink(url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${escapeHTML(label)}</a>`).join('')}
+    </div>
+  </article>`;
+}
+
+function renderWallet(){
+  const el = document.getElementById('tab-wallet');
+  const rate = getRate();
+  el.innerHTML = `
+    <div class="sketch-card p-5">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-yam text-white flex items-center justify-center"><i class="fa-solid fa-calculator"></i></div>
+        <div>
+          <h2 class="font-serif text-2xl font-black">記帳與匯率</h2>
+          <p class="text-sm text-ink/70 mt-1">日幣算式、台幣換算、發票照片縮圖都存在本機。</p>
+        </div>
+      </div>
+      <div class="mt-4 rounded-3xl bg-white/55 border border-black/10 p-4">
+        <label class="text-sm font-black">自訂匯率：1 日圓 = 多少台幣</label>
+        <div class="mt-2 flex gap-2">
+          <input id="rateInput" class="soft-input" type="number" step="0.001" min="0" value="${rate}">
+          <button id="saveRateBtn" class="btn btn-primary shrink-0">儲存</button>
+        </div>
+        <p class="mt-2 text-xs text-ink/60">預設 0.22，可依刷卡匯率或現金換匯自行修改。</p>
+      </div>
+      <div class="mt-4 rounded-3xl bg-skywash/20 border border-black/10 p-4">
+        <label class="text-sm font-black">日幣算式計算機</label>
+        <input id="calcExpr" class="soft-input mt-2" inputmode="decimal" placeholder="例如：500+200*3">
+        <div class="mt-3 flex gap-2">
+          <button id="calcBtn" class="btn btn-sky flex-1"><i class="fa-solid fa-equals"></i>計算並換算</button>
+          <button id="calcClearBtn" class="btn btn-secondary"><i class="fa-solid fa-delete-left"></i></button>
+        </div>
+        <div id="calcResult" class="mt-3 rounded-2xl bg-white/65 border border-black/10 p-3 text-sm hidden"></div>
+      </div>
+    </div>
+
+    <form id="expenseForm" class="sketch-card p-5 space-y-3">
+      <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-receipt text-clay mr-2"></i>新增支出</h3>
+      <div>
+        <label class="text-sm font-black">品項</label>
+        <input id="expenseItem" class="soft-input mt-1" placeholder="例如：梅枝餅、拉麵、藥妝">
+      </div>
+      <div>
+        <label class="text-sm font-black">日幣金額</label>
+        <input id="expenseAmount" class="soft-input mt-1" inputmode="numeric" type="number" min="0" placeholder="例如：1280">
+      </div>
+      <div>
+        <label class="text-sm font-black">照片上傳 / 拍照</label>
+        <input id="expensePhoto" class="soft-input mt-1" type="file" accept="image/*" capture="environment">
+        <p class="text-xs text-ink/60 mt-1">會用 Canvas 壓縮成縮圖後再存 LocalStorage，避免容量爆炸。</p>
+      </div>
+      <button class="btn btn-primary w-full" type="submit"><i class="fa-solid fa-plus"></i>加入記帳</button>
+    </form>
+
+    <div class="sketch-card p-5">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="font-serif text-xl font-black">支出列表</h3>
+        <button id="clearExpensesBtn" class="btn btn-rose text-xs"><i class="fa-solid fa-trash"></i>清空</button>
+      </div>
+      <div id="expenseSummary" class="mt-3"></div>
+      <div id="expenseList" class="mt-4 space-y-3"></div>
+    </div>
+  `;
+  document.getElementById('saveRateBtn').addEventListener('click',()=>{
+    const v = Number(document.getElementById('rateInput').value);
+    if(!v || v <= 0){ alert('請輸入有效匯率'); return; }
+    setRate(v); renderExpenses(); alert('匯率已儲存');
+  });
+  document.getElementById('calcBtn').addEventListener('click',runCalc);
+  document.getElementById('calcClearBtn').addEventListener('click',()=>{document.getElementById('calcExpr').value='';document.getElementById('calcResult').classList.add('hidden')});
+  document.getElementById('expenseForm').addEventListener('submit',addExpense);
+  document.getElementById('clearExpensesBtn').addEventListener('click',()=>{
+    if(confirm('確定要清空所有支出？')){ save(STORAGE.expenses, []); renderExpenses(); }
+  });
+  renderExpenses();
+}
+function safeCalc(expr){
+  const clean = String(expr).replace(/，/g,'.').replace(/×/g,'*').replace(/÷/g,'/');
+  if(!/^[0-9+\-*/().\s]+$/.test(clean)) throw new Error('只能輸入數字與 + - * / ( )');
+  const result = Function(`"use strict"; return (${clean});`)();
+  if(typeof result !== 'number' || !Number.isFinite(result)) throw new Error('算式無法計算');
+  return result;
+}
+function runCalc(){
+  const box = document.getElementById('calcResult');
+  try{
+    const jpy = safeCalc(document.getElementById('calcExpr').value);
+    const rate = getRate();
+    box.innerHTML = `<div class="grid grid-cols-2 gap-3"><div class="rounded-2xl bg-paper/80 p-3"><p class="text-xs text-ink/60">日幣總額</p><p class="text-2xl font-black">${yen(jpy)}</p></div><div class="rounded-2xl bg-paper/80 p-3"><p class="text-xs text-ink/60">約台幣</p><p class="text-2xl font-black">${twd(jpy*rate)}</p></div></div>`;
+    box.classList.remove('hidden');
+  }catch(e){ box.innerHTML = `<p class="text-danger font-black"><i class="fa-solid fa-triangle-exclamation mr-2"></i>${escapeHTML(e.message)}</p>`; box.classList.remove('hidden'); }
+}
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file){ resolve(''); return; }
+    if(!file.type.startsWith('image/')){ reject(new Error('請選擇圖片檔')); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 520;
+        let {width, height} = img;
+        if(width > height && width > max){ height = Math.round(height * max / width); width = max; }
+        if(height >= width && height > max){ width = Math.round(width * max / height); height = max; }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,width,height);
+        ctx.drawImage(img,0,0,width,height);
+        resolve(canvas.toDataURL('image/jpeg', .64));
+      };
+      img.onerror = () => reject(new Error('圖片讀取失敗'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('檔案讀取失敗'));
+    reader.readAsDataURL(file);
+  });
+}
+async function addExpense(ev){
+  ev.preventDefault();
+  const item = document.getElementById('expenseItem').value.trim();
+  const amount = Number(document.getElementById('expenseAmount').value);
+  const file = document.getElementById('expensePhoto').files[0];
+  if(!item || !amount || amount < 0){ alert('請輸入品項與有效金額'); return; }
+  try{
+    const photo = await compressImage(file);
+    const list = load(STORAGE.expenses, []);
+    list.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), item, amount, photo, createdAt: nowString(), rate:getRate() });
+    save(STORAGE.expenses, list);
+    ev.target.reset();
+    renderExpenses();
+  }catch(e){ alert(e.message); }
+}
+function renderExpenses(){
+  const list = load(STORAGE.expenses, []);
+  const rate = getRate();
+  const total = list.reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const summary = document.getElementById('expenseSummary');
+  const el = document.getElementById('expenseList');
+  if(!summary || !el) return;
+  summary.innerHTML = `<div class="grid grid-cols-2 gap-3"><div class="rounded-3xl bg-sage/20 border border-sage/30 p-4"><p class="text-xs text-ink/60">目前日幣合計</p><p class="text-2xl font-black">${yen(total)}</p></div><div class="rounded-3xl bg-clay/15 border border-clay/25 p-4"><p class="text-xs text-ink/60">約台幣合計</p><p class="text-2xl font-black">${twd(total*rate)}</p></div></div>`;
+  if(!list.length){ el.innerHTML = `<div class="rounded-3xl bg-white/55 border border-black/10 p-5 text-center text-ink/60">還沒有記帳。第一筆就從機場咖啡開始吧。</div>`; return; }
+  el.innerHTML = list.map(x=>`
+    <div class="rounded-3xl bg-white/62 border border-black/10 p-3 flex gap-3 items-center">
+      ${x.photo ? `<img src="${x.photo}" alt="receipt" class="h-16 w-16 object-cover rounded-2xl border border-black/10">` : `<div class="h-16 w-16 rounded-2xl bg-sand/50 flex items-center justify-center text-clay"><i class="fa-solid fa-image"></i></div>`}
+      <div class="flex-1 min-w-0">
+        <p class="font-black truncate">${escapeHTML(x.item)}</p>
+        <p class="text-sm text-ink/70">${yen(x.amount)}｜${twd(Number(x.amount)*rate)}</p>
+        <p class="text-xs text-ink/50">${escapeHTML(x.createdAt)}</p>
+      </div>
+      <button class="btn btn-rose text-xs px-3" onclick="deleteExpense('${x.id}')"><i class="fa-solid fa-xmark"></i></button>
+    </div>`).join('');
+}
+function deleteExpense(id){
+  const list = load(STORAGE.expenses, []).filter(x=>x.id !== id);
+  save(STORAGE.expenses, list); renderExpenses();
+}
+window.deleteExpense = deleteExpense;
+
+function renderLists(){
+  if(!localStorage.getItem(STORAGE.checklist)){
+    save(STORAGE.checklist, defaultChecklist.map((text,i)=>({id:'d'+i,text,done:false})));
+  }
+  const el = document.getElementById('tab-lists');
+  el.innerHTML = `
+    <div class="sketch-card p-5">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-sage text-white flex items-center justify-center"><i class="fa-solid fa-list-check"></i></div>
+        <div>
+          <h2 class="font-serif text-2xl font-black">清單與備忘錄</h2>
+          <p class="text-sm text-ink/70 mt-1">打勾、補充、貼網址，全都會自動保存。</p>
+        </div>
+      </div>
+    </div>
+    <div class="sketch-card p-5">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="font-serif text-xl font-black">行前準備 CheckList</h3>
+        <span id="checkProgress" class="paper-chip px-3 py-1 text-xs font-black"></span>
+      </div>
+      <div id="checkList" class="mt-4 space-y-2"></div>
+      <div class="mt-4 flex gap-2">
+        <input id="newCheckItem" class="soft-input" placeholder="新增項目">
+        <button id="addCheckBtn" class="btn btn-primary shrink-0"><i class="fa-solid fa-plus"></i></button>
+      </div>
+    </div>
+    <div class="sketch-card p-5">
+      <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-note-sticky text-yam mr-2"></i>個人備忘錄</h3>
+      <textarea id="noteText" class="soft-input mt-3 min-h-[110px]" placeholder="可貼網址，例如餐廳、購物清單、想買藥妝。網址會自動變成按鈕。"></textarea>
+      <button id="addNoteBtn" class="btn btn-primary w-full mt-3"><i class="fa-solid fa-pen"></i>儲存備忘</button>
+      <div id="notesList" class="mt-4 space-y-3"></div>
+    </div>
+  `;
+  document.getElementById('addCheckBtn').addEventListener('click',addCheckItem);
+  document.getElementById('addNoteBtn').addEventListener('click',addNote);
+  renderChecklist(); renderNotes();
+}
+function renderChecklist(){
+  const list = load(STORAGE.checklist, []);
+  const done = list.filter(x=>x.done).length;
+  document.getElementById('checkProgress').textContent = `${done}/${list.length} 已完成`;
+  document.getElementById('checkList').innerHTML = list.map(x=>`
+    <label class="flex items-center gap-3 rounded-2xl bg-white/60 border border-black/10 p-3">
+      <input type="checkbox" class="h-5 w-5 accent-[#71806A]" ${x.done?'checked':''} onchange="toggleCheck('${x.id}')">
+      <span class="flex-1 ${x.done?'line-through text-ink/45':'font-bold'}">${escapeHTML(x.text)}</span>
+      <button type="button" class="text-danger/80 px-2" onclick="removeCheck('${x.id}')"><i class="fa-solid fa-trash-can"></i></button>
+    </label>`).join('');
+}
+function addCheckItem(){
+  const input = document.getElementById('newCheckItem');
+  const text = input.value.trim(); if(!text) return;
+  const list = load(STORAGE.checklist, []);
+  list.push({id:String(Date.now()),text,done:false}); save(STORAGE.checklist,list); input.value=''; renderChecklist();
+}
+function toggleCheck(id){ const list=load(STORAGE.checklist,[]); const x=list.find(i=>i.id===id); if(x)x.done=!x.done; save(STORAGE.checklist,list); renderChecklist(); }
+function removeCheck(id){ save(STORAGE.checklist, load(STORAGE.checklist,[]).filter(x=>x.id!==id)); renderChecklist(); }
+window.toggleCheck = toggleCheck; window.removeCheck = removeCheck;
+
+function extractUrls(text){ return String(text).match(/https?:\/\/[^\s]+/g) || []; }
+function addNote(){
+  const input = document.getElementById('noteText');
+  const text = input.value.trim(); if(!text) return;
+  const notes = load(STORAGE.notes, []);
+  notes.unshift({id:String(Date.now()),text,createdAt:nowString()}); save(STORAGE.notes,notes); input.value=''; renderNotes();
+}
+function renderNotes(){
+  const notes = load(STORAGE.notes, []);
+  const el = document.getElementById('notesList');
+  if(!notes.length){ el.innerHTML = `<div class="rounded-3xl bg-white/55 border border-black/10 p-5 text-center text-ink/60">尚無備忘錄。</div>`; return; }
+  el.innerHTML = notes.map(n=>{
+    const urls = extractUrls(n.text);
+    return `<div class="rounded-3xl bg-white/62 border border-black/10 p-4">
+      <div class="flex items-start justify-between gap-3">
+        <p class="text-sm leading-6 whitespace-pre-wrap">${escapeHTML(n.text)}</p>
+        <button class="text-danger/80 px-2" onclick="deleteNote('${n.id}')"><i class="fa-solid fa-trash-can"></i></button>
+      </div>
+      ${urls.length?`<div class="mt-3 flex flex-wrap gap-2">${urls.map((u,i)=>`<a class="btn btn-sky text-xs" href="${escapeHTML(u)}" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i>開啟連結 ${i+1}</a>`).join('')}</div>`:''}
+      <p class="text-xs text-ink/50 mt-2">${escapeHTML(n.createdAt)}</p>
+    </div>`;
+  }).join('');
+}
+function deleteNote(id){ save(STORAGE.notes, load(STORAGE.notes,[]).filter(x=>x.id!==id)); renderNotes(); }
+window.deleteNote = deleteNote;
+
+
+function renderAlbum(){
+  const el = document.getElementById('tab-album');
+  el.innerHTML = `
+    <div class="sketch-card p-5">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-skywash text-white flex items-center justify-center"><i class="fa-solid fa-images"></i></div>
+        <div>
+          <h2 class="font-serif text-2xl font-black">旅行相簿</h2>
+          <p class="text-sm text-ink/70 mt-1">大家可上傳旅遊照片，所有手機同步瀏覽與下載。</p>
+        </div>
+      </div>
+      <div class="mt-4 rounded-3xl bg-moss/10 border border-moss/25 p-4 text-sm leading-6">
+        <p class="font-black"><i class="fa-solid fa-cloud text-moss mr-2"></i>同步模式：Firebase Realtime Database</p>
+        <p class="text-ink/70 mt-1">照片會先壓縮成約 1280px 以內的 JPG 後上傳，方便大家即時下載；若要保留原圖畫質，仍建議另外用 AirDrop、Google 相簿或雲端硬碟備份。</p>
+        <p id="albumFirebaseStatus" class="text-xs font-black text-ink/65 mt-2"><i class="fa-solid fa-images mr-1"></i>準備連線中…</p>
+        <details class="mt-3 rounded-2xl bg-white/55 border border-black/10 p-3">
+          <summary class="font-black cursor-pointer">相簿 Rules / 權限提醒</summary>
+          <div class="mt-3 space-y-2 text-xs leading-5">
+            <p>請確認 Firebase Rules 已允許 <b>kyushu2026/photos</b> 讀取與新增；若上傳失敗，通常不是照片壞掉，而是規則還沒放行。</p>
+            <pre class="mt-2 overflow-x-auto whitespace-pre-wrap text-[11px] bg-white/70 rounded-xl p-3">${FIREBASE_RULES_RECOMMENDED}</pre>
+            <a class="btn btn-secondary text-xs" href="${FIREBASE_CONSOLE_DATA_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>開啟 Firebase</a>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <form id="photoForm" class="sketch-card p-5 space-y-3">
+      <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-cloud-arrow-up text-moss mr-2"></i>上傳照片</h3>
+      <div>
+        <label class="text-sm font-black">拍照 / 選擇照片</label>
+        <input id="albumPhoto" class="soft-input mt-1" type="file" accept="image/*" capture="environment">
+        <p class="text-xs text-ink/50 mt-1">會自動壓縮再上傳，單張建議不要連拍十幾 MB 的原圖，Firebase 會哭。</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-black">上傳者</label>
+          <input id="albumName" class="soft-input mt-1" placeholder="例如：好爸爸、左中團長">
+        </div>
+        <div>
+          <label class="text-sm font-black">照片說明</label>
+          <input id="albumCaption" class="soft-input mt-1" maxlength="80" placeholder="例如：門司港夜景、今天的燒肉">
+        </div>
+      </div>
+      <button id="photoSubmitBtn" class="btn btn-primary w-full" type="submit"><i class="fa-solid fa-upload"></i>壓縮並上傳</button>
+    </form>
+
+    <div class="sketch-card p-5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-serif text-xl font-black">大家的照片</h3>
+        <button id="refreshPhotosBtn" class="btn btn-secondary text-xs"><i class="fa-solid fa-rotate"></i>同步</button>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <button id="exportPhotosBtn" class="btn btn-secondary text-xs"><i class="fa-solid fa-file-export"></i>備份索引</button>
+        <button id="clearLocalPhotoBtn" class="btn btn-rose text-xs"><i class="fa-solid fa-broom"></i>清快取</button>
+      </div>
+      <div id="photoList" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  `;
+  document.getElementById('photoForm').addEventListener('submit',addPhoto);
+  document.getElementById('refreshPhotosBtn').addEventListener('click',()=>fetchRemotePhotos(true));
+  document.getElementById('exportPhotosBtn').addEventListener('click',exportPhotos);
+  document.getElementById('clearLocalPhotoBtn').addEventListener('click',()=>{ if(confirm('只會清空這支手機暫存中的相簿快取，不會刪除雲端照片。確定嗎？')){localPhotosCache=[];renderPhotos();fetchRemotePhotos(true);} });
+  renderPhotos();
+  startPhotoSync();
+}
+
+function dataUrlSizeKb(dataUrl=''){
+  const comma = dataUrl.indexOf(',');
+  const b64 = comma >= 0 ? dataUrl.slice(comma+1) : dataUrl;
+  return Math.round((b64.length * 3 / 4) / 1024);
+}
+function compressAlbumImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file){ reject(new Error('請先選擇照片')); return; }
+    if(!file.type.startsWith('image/')){ reject(new Error('請選擇圖片檔')); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1280;
+        let {width, height} = img;
+        if(width > height && width > max){ height = Math.round(height * max / width); width = max; }
+        if(height >= width && height > max){ width = Math.round(width * max / height); height = max; }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,width,height);
+        ctx.drawImage(img,0,0,width,height);
+        let quality = .76;
+        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+        while(dataUrlSizeKb(dataUrl) > 700 && quality > .42){
+          quality -= .08;
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+        }
+        if(dataUrlSizeKb(dataUrl) > 900){
+          reject(new Error('照片壓縮後仍太大，請改選較小張照片或先裁切後再上傳'));
+          return;
+        }
+        resolve({photoData:dataUrl,width,height,sizeKb:dataUrlSizeKb(dataUrl),quality:Math.round(quality*100)});
+      };
+      img.onerror = () => reject(new Error('圖片讀取失敗'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('檔案讀取失敗'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addPhoto(ev){
+  ev.preventDefault();
+  const name = document.getElementById('albumName').value.trim() || '匿名攝影師';
+  const caption = document.getElementById('albumCaption').value.trim() || '九州旅行照片';
+  const file = document.getElementById('albumPhoto').files[0];
+  const btn = document.getElementById('photoSubmitBtn');
+  try{
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>壓縮中…';
+    setAlbumStatus('正在壓縮照片…');
+    const img = await compressAlbumImage(file);
+    const item = {
+      id: `${Date.now()}_${Math.random().toString(36).slice(2,8)}`,
+      name: name.slice(0,30),
+      caption: caption.slice(0,80),
+      createdAt: nowString(),
+      createdTs: Date.now(),
+      tripCode: MESSAGE_TRIP_CODE,
+      photoData: img.photoData,
+      width: img.width,
+      height: img.height,
+      sizeKb: img.sizeKb,
+      quality: img.quality
+    };
+    localPhotosCache = mergePhotos([item, ...localPhotosCache], remotePhotosCache).slice(0,120);
+    renderPhotos();
+    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i>上傳中…';
+    setAlbumStatus(`已壓縮為約 ${img.sizeKb} KB，正在上傳 Firebase…`);
+    const res = await fetch(firebasePathUrl(FIREBASE_PHOTO_PATH), {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(item)
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    ev.target.reset();
+    setAlbumStatus('照片已同步到 Firebase，其他手機會看到。','ok');
+    fetchRemotePhotos(false);
+  }catch(err){
+    console.error('Firebase photo write failed', err);
+    setAlbumStatus(`上傳失敗：${err.message || err}。請確認照片大小與 Firebase Rules。`,'error');
+    alert(err.message || err);
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-upload"></i>壓縮並上傳';
+  }
+}
+
+function renderPhotos(){
+  const el = document.getElementById('photoList'); if(!el) return;
+  const list = mergePhotos(localPhotosCache, remotePhotosCache).slice(0,120);
+  if(!list.length){ el.innerHTML = `<div class="sm:col-span-2 rounded-3xl bg-white/55 border border-black/10 p-5 text-center text-ink/60">還沒有照片。第一張就交給高雄機場集合照，請不要拍到有人還沒睡醒的靈魂。</div>`; return; }
+  el.innerHTML = list.map(p=>`
+    <div class="rounded-3xl bg-white/62 border border-black/10 p-3 overflow-hidden">
+      <img src="${p.photoData}" alt="${escapeHTML(p.caption || '旅行照片')}" class="w-full aspect-[4/3] object-cover rounded-2xl border border-black/10 bg-paper">
+      <div class="mt-3">
+        <p class="font-black leading-5 line-clamp-2">${escapeHTML(p.caption || '九州旅行照片')}</p>
+        <p class="mt-1 text-xs text-ink/55"><i class="fa-solid fa-user text-clay mr-1"></i>${escapeHTML(p.name || '匿名攝影師')}　<i class="fa-solid fa-cloud text-moss mr-1"></i>${p.source === 'firebase' || p._key ? '雲端' : '本機暫存'}</p>
+        <p class="mt-1 text-xs text-ink/50">${escapeHTML(p.createdAt || '')}　${p.sizeKb ? `約 ${p.sizeKb} KB` : ''}</p>
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <a class="btn btn-sky text-xs" href="${p.photoData}" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>查看</a>
+          <button class="btn btn-primary text-xs" onclick="downloadPhoto('${escapeHTML(p.id || p._key)}')"><i class="fa-solid fa-download"></i>下載</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function findPhotoById(id){
+  return mergePhotos(localPhotosCache, remotePhotosCache).find(p=>String(p.id)===String(id) || String(p._key)===String(id));
+}
+function downloadPhoto(id){
+  const p = findPhotoById(id);
+  if(!p || !p.photoData){ alert('找不到照片資料，請重新同步相簿'); return; }
+  const a = document.createElement('a');
+  a.href = p.photoData;
+  const safeCaption = String(p.caption || 'kyushu-photo').replace(/[\\/:*?"<>|\s]+/g,'-').slice(0,40);
+  a.download = `${safeCaption}-${p.createdTs || Date.now()}.jpg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+window.downloadPhoto = downloadPhoto;
+
+async function fetchRemotePhotos(showStatus=false){
+  const url = firebasePathUrl(FIREBASE_PHOTO_PATH);
+  if(showStatus) setAlbumStatus('正在讀取 Firebase 相簿…');
+  try{
+    const res = await fetch(`${url}?_=${Date.now()}`, {cache:'no-store'});
+    const data = await res.json().catch(()=>null);
+    if(!res.ok || (data && data.error)) throw new Error((data && data.error) || `HTTP ${res.status}`);
+    remotePhotosCache = normalizePhotosFromFirebase(data);
+    if(remotePhotosCache.length){
+      localPhotosCache = mergePhotos(localPhotosCache, remotePhotosCache).slice(0,120);
+    }
+    renderPhotos();
+    setAlbumStatus(`Firebase 已連線，已讀取 ${remotePhotosCache.length} 張雲端照片。`,'ok');
+  }catch(err){
+    console.error('Firebase photo read failed', err);
+    setAlbumStatus(`Firebase 讀取失敗：${err.message || err}。請確認 Realtime Database URL 與 Rules。`,'error');
+  }
+}
+function debouncePhotoFetch(){
+  clearTimeout(photoFetchDebounce);
+  photoFetchDebounce = setTimeout(()=>fetchRemotePhotos(false), 450);
+}
+function startPhotoSync(){
+  if(photoSyncStarted) return;
+  photoSyncStarted = true;
+  fetchRemotePhotos(true);
+  photoSyncTimer = setInterval(()=>fetchRemotePhotos(false), PHOTO_SYNC_INTERVAL_MS);
+  try{
+    if('EventSource' in window){
+      photoEventSource = new EventSource(firebasePathUrl(FIREBASE_PHOTO_PATH));
+      photoEventSource.onopen = () => setAlbumStatus('Firebase 相簿即時同步已啟動。','ok');
+      photoEventSource.onmessage = (ev) => {
+        try{
+          const payload = JSON.parse(ev.data || '{}');
+          if(payload && Object.prototype.hasOwnProperty.call(payload, 'data')) debouncePhotoFetch();
+        }catch(e){ debouncePhotoFetch(); }
+      };
+      photoEventSource.onerror = () => setAlbumStatus('相簿即時串流暫時中斷，已改用每 8 秒輪詢同步。','error');
+    }
+  }catch(err){ console.warn('Photo EventSource init failed', err); }
+}
+function stopPhotoSync(){
+  if(photoSyncTimer){ clearInterval(photoSyncTimer); photoSyncTimer = null; }
+  if(photoEventSource){ photoEventSource.close(); photoEventSource = null; }
+  clearTimeout(photoFetchDebounce);
+}
+
+function exportPhotos(){
+  const data = JSON.stringify(mergePhotos(localPhotosCache, remotePhotosCache).map(p=>({
+    id:p.id || p._key,
+    name:p.name,
+    caption:p.caption,
+    createdAt:p.createdAt,
+    sizeKb:p.sizeKb,
+    width:p.width,
+    height:p.height
+  })), null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kyushu-2026-photo-index.json';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+function renderInfo(){
+  const el = document.getElementById('tab-info');
+  el.innerHTML = `
+    <div class="sketch-card p-5">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-clay text-white flex items-center justify-center"><i class="fa-solid fa-circle-info"></i></div>
+        <div>
+          <h2 class="font-serif text-2xl font-black">資訊中心</h2>
+          <p class="text-sm text-ink/70 mt-1">天氣、緊急聯絡、飯店與回台注意事項。</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid gap-4">
+      <div class="sketch-card p-5">
+        <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-cloud-sun text-yam mr-2"></i>福岡天氣</h3>
+        <p class="text-sm leading-6 mt-2 text-ink/75">出門前請看日本氣象廳福岡地方天氣；若遇颱風、大雨或高溫，行程以安全優先。</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a class="btn btn-sky text-sm" href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=400010&lang=cn_zt" target="_blank" rel="noopener"><i class="fa-solid fa-cloud"></i>日本氣象廳</a>
+          <a class="btn btn-secondary text-sm" href="https://tenki.jp/forecast/9/43/8210/40130/10days.html" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-days"></i>tenki.jp 10日</a>
+        </div>
+      </div>
+      <div class="sketch-card p-5">
+        <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-phone-volume text-danger mr-2"></i>緊急聯絡</h3>
+        <div class="mt-3 grid gap-2">
+          ${infoRow('日本警察','110','fa-shield-halved','tel:110')}
+          ${infoRow('消防 / 救護車','119','fa-truck-medical','tel:119')}
+          ${infoRow('海上保安廳','118','fa-anchor','tel:118')}
+          ${infoRow('台北駐大阪經濟文化辦事處福岡分處','+81-92-734-2810','fa-building-columns','tel:+81927342810')}
+        </div>
+        <div class="mt-4 rounded-3xl bg-white/60 border border-black/10 p-4 text-sm leading-6">
+          <p class="font-black">福岡分處地址</p>
+          <p>日本福岡縣福岡市中央區櫻坂3-12-42</p>
+          <a class="btn btn-primary mt-3 text-xs" href="${mapUrl('日本福岡縣福岡市中央區櫻坂3-12-42')}" target="_blank" rel="noopener"><i class="fa-solid fa-map"></i>開啟地圖</a>
+        </div>
+      </div>
+      <div class="sketch-card p-5">
+        <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-suitcase-rolling text-moss mr-2"></i>出入境與旅遊注意</h3>
+        <ul class="mt-3 space-y-2 text-sm leading-6 text-ink/78">
+          <li class="rounded-2xl bg-white/55 border border-black/10 p-3"><b>回台伴手禮：</b>肉製品、含肉泡麵、生鮮肉品請不要帶；不確定就不要買，海關不是扭蛋機，不能賭手氣。</li>
+          <li class="rounded-2xl bg-white/55 border border-black/10 p-3"><b>交通禮儀：</b>電扶梯依現場標示，車廂內降低音量，排隊上車。</li>
+          <li class="rounded-2xl bg-white/55 border border-black/10 p-3"><b>付款：</b>日本仍有小店偏好現金，建議保留零錢與千元鈔。</li>
+          <li class="rounded-2xl bg-white/55 border border-black/10 p-3"><b>垃圾：</b>路上垃圾桶少，隨身準備小垃圾袋。</li>
+          <li class="rounded-2xl bg-white/55 border border-black/10 p-3"><b>藥品：</b>購買藥妝請確認數量與成分，含管制或大量購買請先查規定。</li>
+        </ul>
+        <div class="mt-4 rounded-3xl bg-yam/10 border border-yam/25 p-4 text-sm leading-6 text-ink/78">
+          <h4 class="font-serif text-lg font-black"><i class="fa-solid fa-battery-three-quarters text-yam mr-2"></i>飛日本搭機電池類重點</h4>
+          <div class="mt-3 space-y-3">
+            <div class="rounded-2xl bg-white/60 border border-black/10 p-3">
+              <p class="font-black">1. 行動電源 Power Bank</p>
+              <ul class="mt-1 list-disc pl-5 space-y-1">
+                <li><b>不可託運：</b>只能放隨身 / 手提行李。</li>
+                <li><b>每人最多 2 個：</b>台灣自 2026/4/8 起實施；日本自 2026/4/24 起要求每人最多 2 個、每個不得超過 160Wh。</li>
+                <li><b>機上禁止使用與充電：</b>不可用行動電源幫手機充電，也不可用座位電源幫行動電源充電。</li>
+                <li><b>不要放頭頂置物櫃：</b>日本規範提醒應放在身邊可立即處理的位置，例如座位口袋或隨身包內。</li>
+                <li><b>規格要清楚：</b>機身需看得到 Wh，或至少有 mAh 與 V 可換算；台灣虎航提醒無明確規格或數值者禁止攜帶上機。</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-white/60 border border-black/10 p-3">
+              <p class="font-black">2. 容量判斷</p>
+              <ul class="mt-1 list-disc pl-5 space-y-1">
+                <li><b>100Wh 以下：</b>一般常見手機行動電源多落在此範圍，但仍受「最多 2 個」限制。</li>
+                <li><b>100Wh～160Wh：</b>最多 2 個，通常需航空公司同意；出發前務必向台灣虎航確認。</li>
+                <li><b>超過 160Wh：</b>手提與託運都不要帶。</li>
+                <li><b>換算公式：</b>Wh = mAh × V ÷ 1000；例如 27,000mAh × 3.7V ÷ 1000 ≒ 99.9Wh。</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-white/60 border border-black/10 p-3">
+              <p class="font-black">3. 隨身電風扇、藍牙耳機、相機電池</p>
+              <ul class="mt-1 list-disc pl-5 space-y-1">
+                <li><b>內建鋰電池的手持 / 掛脖 / 桌上型電風扇：</b>僅能隨身或手提上機，請勿放託運行李；機上不要使用或充電，並避免誤觸開機。</li>
+                <li><b>藍牙耳機與充電盒：</b>充電盒含鋰電池且具充電功能，請放手提行李，不要託運。</li>
+                <li><b>相機、GoPro、遊戲機備用電池：</b>備用鋰電池要個別保護端子，放小袋或盒子，避免鑰匙、硬幣造成短路。</li>
+                <li><b>乾電池式小風扇：</b>通常較容易處理，但仍建議電池分開、端子保護；若是鉛酸電池或規格不明的充電式產品，請不要帶。</li>
+              </ul>
+            </div>
+            <p class="text-xs text-ink/55">一句話版本：行動電源最多 2 個、不可託運、機上不可用；鋰電池電風扇與藍牙耳機充電盒也請隨身，不要丟大行李箱。</p>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a class="btn btn-secondary text-xs" href="https://web.customs.gov.tw/taipei/singlehtml/3130?cntId=cus2_177199_3130" target="_blank" rel="noopener"><i class="fa-solid fa-ban"></i>肉製品入境提醒</a>
+          <a class="btn btn-secondary text-xs" href="https://www.caa.gov.tw/NewsPublish-Content.aspx?a=381&lang=1&ngid=1&nid=2547" target="_blank" rel="noopener"><i class="fa-solid fa-plane-circle-exclamation"></i>民航局行動電源</a>
+          <a class="btn btn-secondary text-xs" href="https://www.japan.travel/en/ca/news/new-carry-on-power-bank-regulations-are-coming-into-effect-from-apr-24-2026-jst/" target="_blank" rel="noopener"><i class="fa-solid fa-battery-full"></i>日本行動電源</a>
+          <a class="btn btn-secondary text-xs" href="https://www.tigerairtw.com/zh-tw/welcome-on-board/baggage" target="_blank" rel="noopener"><i class="fa-solid fa-suitcase"></i>台灣虎航行李</a>
+          <a class="btn btn-secondary text-xs" href="https://www.roc-taiwan.org/jpfuk/contact_us.html" target="_blank" rel="noopener"><i class="fa-solid fa-landmark"></i>福岡分處聯絡資訊</a>
+        </div>
+      </div>
+      <div class="sketch-card p-5">
+        <h3 class="font-serif text-xl font-black"><i class="fa-solid fa-hotel text-clay mr-2"></i>住宿資訊</h3>
+        <p class="font-black mt-2">${hotel.name}</p>
+        <p class="text-sm leading-6 text-ink/75">${hotel.address}<br>${hotel.addressEn}<br>電話：<a class="underline decoration-dotted" href="tel:${hotel.phone}">${hotel.phone}</a></p>
+        <a class="btn btn-primary mt-3 text-sm" href="${hotel.map}" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i>飯店地圖</a>
+      </div>
+    </div>
+  `;
+}
+function infoRow(title,value,icon,href){
+  return `<a href="${href}" class="rounded-3xl bg-white/62 border border-black/10 p-4 flex items-center gap-3">
+    <div class="h-11 w-11 rounded-2xl bg-rose/25 text-danger flex items-center justify-center"><i class="fa-solid ${icon}"></i></div>
+    <div class="flex-1"><p class="text-sm text-ink/62">${title}</p><p class="text-xl font-black">${value}</p></div>
+    <i class="fa-solid fa-phone text-moss"></i>
+  </a>`;
+}
+
+function renderMessage(){
+  const el = document.getElementById('tab-message');
+  el.innerHTML = `
+    <div class="sketch-card p-5">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-rose text-white flex items-center justify-center"><i class="fa-solid fa-comments"></i></div>
+        <div>
+          <h2 class="font-serif text-2xl font-black">留言版</h2>
+          <p class="text-sm text-ink/70 mt-1">留言改用 Firebase Realtime Database，同一份 HTML 傳給親友後即可跨手機同步。</p>
+        </div>
+      </div>
+      <div class="mt-4 rounded-3xl bg-moss/10 border border-moss/25 p-4 text-sm leading-6">
+        <div class="flex items-start gap-2">
+          <i class="fa-solid fa-cloud text-moss mt-1"></i>
+          <div>
+            <p class="font-black">同步模式：Firebase</p>
+            <p class="text-ink/70">記帳、清單、個人備忘仍保存在各自手機；只有留言會同步到 <b>${FIREBASE_PROJECT_ID}</b> 專案的 <b>${FIREBASE_DATABASE_ID}</b> 資料庫。</p>
+            <p id="firebaseStatus" class="text-xs font-black text-ink/65 mt-2"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>準備連線中…</p>
+          </div>
+        </div>
+        <details class="mt-3 rounded-2xl bg-white/55 border border-black/10 p-3">
+          <summary class="font-black cursor-pointer">Firebase 設定 / 連線失敗時點這裡</summary>
+          <div class="mt-3 space-y-3">
+            <div>
+              <label class="text-xs font-black">Realtime Database URL</label>
+              <input id="firebaseDbUrlInput" class="soft-input mt-1 text-xs" value="${getFirebaseDbUrl()}" placeholder="https://你的資料庫網址.firebaseio.com">
+              <p class="text-xs text-ink/55 mt-1">已依你啟用的 Realtime Database 綁定為 <b>${FIREBASE_DEFAULT_DB_URL}</b>。若頁面顯示讀取失敗，再從 Firebase 的資料頁複製實際 Database URL 貼上。</p>
+            </div>
+            <div class="rounded-2xl bg-yam/10 border border-yam/25 p-3 text-xs leading-5">
+              <p class="font-black"><i class="fa-solid fa-shield-halved text-yam mr-1"></i>Database Rules 建議先用旅遊小範圍版</p>
+              <pre class="mt-2 overflow-x-auto whitespace-pre-wrap text-[11px] bg-white/70 rounded-xl p-3">${FIREBASE_RULES_RECOMMENDED}</pre>
+              <p class="mt-2 text-ink/60">這是親友旅遊用的輕量規則，不適合公開大型網站。若要正式公開，應加 Firebase Authentication。</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="saveFirebaseDbBtn" class="btn btn-primary text-xs" type="button"><i class="fa-solid fa-floppy-disk"></i>儲存網址並重連</button>
+              <a class="btn btn-secondary text-xs" href="${FIREBASE_CONSOLE_DATA_URL}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>開啟 Firebase</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <form id="msgForm" class="sketch-card p-5 space-y-3">
+      <div>
+        <label class="text-sm font-black">暱稱</label>
+        <input id="msgName" class="soft-input mt-1" placeholder="例如：好爸爸、左中團長">
+      </div>
+      <div>
+        <label class="text-sm font-black">留言</label>
+        <textarea id="msgText" class="soft-input mt-1 min-h-[100px]" maxlength="500" placeholder="集合時間提醒、餐廳心得、今天誰又迷路了都可以寫。"></textarea>
+        <p class="text-xs text-ink/50 mt-1">最多 500 字；送出後會同步到其他手機。</p>
+      </div>
+      <button class="btn btn-primary w-full" type="submit"><i class="fa-solid fa-paper-plane"></i>送出留言</button>
+    </form>
+    <div class="sketch-card p-5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-serif text-xl font-black">大家的留言</h3>
+        <button id="refreshMsgBtn" class="btn btn-secondary text-xs"><i class="fa-solid fa-rotate"></i>重新同步</button>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <button id="exportMsgBtn" class="btn btn-secondary text-xs"><i class="fa-solid fa-file-export"></i>備份留言</button>
+        <button id="clearLocalMsgBtn" class="btn btn-rose text-xs"><i class="fa-solid fa-broom"></i>清空本機快取</button>
+      </div>
+      <div id="msgList" class="mt-4 space-y-3"></div>
+    </div>
+  `;
+  document.getElementById('msgForm').addEventListener('submit',addMessage);
+  document.getElementById('refreshMsgBtn').addEventListener('click',()=>fetchRemoteMessages(true));
+  document.getElementById('exportMsgBtn').addEventListener('click',exportMessages);
+  document.getElementById('clearLocalMsgBtn').addEventListener('click',()=>{ if(confirm('只會清空這支手機的留言快取，不會刪除雲端留言。確定嗎？')){save(STORAGE.messages,[]);renderMessages();fetchRemoteMessages(true);} });
+  document.getElementById('saveFirebaseDbBtn').addEventListener('click',()=>{
+    const url = normalizeFirebaseDbUrlInput(document.getElementById('firebaseDbUrlInput').value);
+    if(!isValidFirebaseUrl(url)){ alert('請貼上 Firebase Realtime Database 的 https 網址，或直接貼上 Firebase Console 的資料庫頁面網址'); return; }
+    setFirebaseDbUrl(url);
+    stopMessageSync();
+    messageSyncStarted = false;
+    setMsgStatus('已儲存，正在重新連線…');
+    startMessageSync();
+  });
+  renderMessages();
+  startMessageSync();
+}
+
+async function addMessage(ev){
+  ev.preventDefault();
+  const name = document.getElementById('msgName').value.trim() || '匿名旅人';
+  const text = document.getElementById('msgText').value.trim();
+  if(!text){ alert('請輸入留言'); return; }
+  const item = {
+    id: `${Date.now()}_${Math.random().toString(36).slice(2,8)}`,
+    name: name.slice(0,30),
+    text: text.slice(0,500),
+    createdAt: nowString(),
+    createdTs: Date.now(),
+    tripCode: MESSAGE_TRIP_CODE
+  };
+
+  const localList = load(STORAGE.messages, []);
+  save(STORAGE.messages, mergeMessages([item, ...localList], remoteMessagesCache).slice(0,100));
+  ev.target.reset();
+  renderMessages();
+  setMsgStatus('正在送出到 Firebase…');
+
+  try{
+    const res = await fetch(firebasePathUrl(), {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(item)
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    setMsgStatus('已同步到 Firebase，其他手機會看到留言。','ok');
+    fetchRemoteMessages(false);
+  }catch(err){
+    console.error('Firebase message write failed', err);
+    setMsgStatus(`同步失敗：${err.message || err}。留言已暫存在本機。`,'error');
+  }
+}
+
+function renderMessages(){
+  const el = document.getElementById('msgList'); if(!el) return;
+  const list = mergeMessages(load(STORAGE.messages, []), remoteMessagesCache).slice(0,100);
+  if(!list.length){ el.innerHTML = `<div class="rounded-3xl bg-white/55 border border-black/10 p-5 text-center text-ink/60">還沒有留言。可以先寫：「集合時間不要遲到，遲到請請客。」</div>`; return; }
+  el.innerHTML = list.map(m=>`
+    <div class="rounded-3xl bg-white/62 border border-black/10 p-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="font-black"><i class="fa-solid fa-user-pen text-clay mr-2"></i>${escapeHTML(m.name || '匿名旅人')}</p>
+          <p class="mt-1 text-xs text-ink/45">${m.source === 'firebase' || m._key ? '<i class="fa-solid fa-cloud text-moss mr-1"></i>雲端同步' : '<i class="fa-solid fa-mobile-screen text-yam mr-1"></i>本機暫存'}</p>
+        </div>
+      </div>
+      <p class="mt-2 text-sm leading-6 whitespace-pre-wrap break-words">${escapeHTML(m.text)}</p>
+      <p class="mt-2 text-xs text-ink/50">${escapeHTML(m.createdAt || '')}</p>
+    </div>`).join('');
+}
+
+async function fetchRemoteMessages(showStatus=false){
+  const url = firebasePathUrl();
+  if(showStatus) setMsgStatus('正在讀取 Firebase 留言…');
+  try{
+    const res = await fetch(`${url}?_=${Date.now()}`, {cache:'no-store'});
+    const data = await res.json().catch(()=>null);
+    if(!res.ok || (data && data.error)) throw new Error((data && data.error) || `HTTP ${res.status}`);
+    remoteMessagesCache = normalizeMessagesFromFirebase(data);
+    if(remoteMessagesCache.length){
+      save(STORAGE.messages, mergeMessages(load(STORAGE.messages, []), remoteMessagesCache).slice(0,100));
+    }
+    renderMessages();
+    setMsgStatus(`Firebase 已連線，已讀取 ${remoteMessagesCache.length} 則雲端留言。`,'ok');
+  }catch(err){
+    console.error('Firebase message read failed', err);
+    setMsgStatus(`Firebase 讀取失敗：${err.message || err}。請確認 Realtime Database URL 與 Rules。`,'error');
+  }
+}
+
+function debounceRemoteFetch(){
+  clearTimeout(messageFetchDebounce);
+  messageFetchDebounce = setTimeout(()=>fetchRemoteMessages(false), 300);
+}
+
+function startMessageSync(){
+  if(messageSyncStarted) return;
+  messageSyncStarted = true;
+  fetchRemoteMessages(true);
+  messageSyncTimer = setInterval(()=>fetchRemoteMessages(false), MESSAGE_SYNC_INTERVAL_MS);
+  try{
+    if('EventSource' in window){
+      messageEventSource = new EventSource(firebasePathUrl());
+      messageEventSource.onopen = () => setMsgStatus('Firebase 即時同步已啟動。','ok');
+      messageEventSource.onmessage = (ev) => {
+        try{
+          const payload = JSON.parse(ev.data || '{}');
+          if(payload && Object.prototype.hasOwnProperty.call(payload, 'data')) debounceRemoteFetch();
+        }catch(e){ debounceRemoteFetch(); }
+      };
+      messageEventSource.onerror = () => {
+        setMsgStatus('即時串流暫時中斷，已改用每 5 秒輪詢同步。','error');
+      };
+    }
+  }catch(err){
+    console.warn('EventSource init failed', err);
+  }
+}
+function stopMessageSync(){
+  if(messageSyncTimer){ clearInterval(messageSyncTimer); messageSyncTimer = null; }
+  if(messageEventSource){ messageEventSource.close(); messageEventSource = null; }
+  clearTimeout(messageFetchDebounce);
+}
+
+function exportMessages(){
+  const data = JSON.stringify(mergeMessages(load(STORAGE.messages, []), remoteMessagesCache), null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kyushu-2026-messages-backup.json';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+
+const TAB_RENDERERS = {
+  plan: renderPlan,
+  guide: renderGuide,
+  wallet: renderWallet,
+  lists: renderLists,
+  album: renderAlbum,
+  info: renderInfo,
+  message: renderMessage
+};
+const renderedTabs = new Set();
+
+function safeRender(tab){
+  const panel = document.getElementById(`tab-${tab}`);
+  if(!panel || !TAB_RENDERERS[tab]) return;
+  if(renderedTabs.has(tab) && panel.innerHTML.trim()) return;
+  try{
+    TAB_RENDERERS[tab]();
+    renderedTabs.add(tab);
+    panel.dataset.rendered = '1';
+  }catch(err){
+    console.error(`Tab render failed: ${tab}`, err);
+    panel.innerHTML = `<div class="sketch-card p-5">
+      <div class="flex items-start gap-3">
+        <div class="h-12 w-12 rounded-2xl bg-danger text-white flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+          <h2 class="font-serif text-xl font-black">此分頁載入失敗</h2>
+          <p class="mt-2 text-sm leading-6 text-ink/75">請重新開啟檔案，或清除本 App 的瀏覽器儲存資料後再試一次。</p>
+          <p class="mt-2 text-xs text-ink/50">${escapeHTML(err && err.message ? err.message : String(err))}</p>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function switchTab(tab){
+  safeRender(tab);
+  document.querySelectorAll('[id^="tab-"]').forEach(panel=>panel.classList.add('hidden'));
+  const activePanel = document.getElementById(`tab-${tab}`);
+  if(activePanel) activePanel.classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.toggle('active', btn.dataset.tab===tab));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+
+// 採用分頁懶載入：避免手機一次建立全部內容時，部分瀏覽器或 LocalStorage 異常造成 INFO / 留言分頁空白。
+safeRender('plan');
+</script>
+</body>
+</html>
